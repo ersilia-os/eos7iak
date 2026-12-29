@@ -1,0 +1,41 @@
+{
+  "eos_id": "eos7iak",
+  "slug": "antimicrobial-activity-campylobacter",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Each label comes from a compound's mean MIC or similar value over Campylobacter strains and assays: active if the mean is 10 uM or less. 24 of the 63 inactives have at least one value of 10 uM or less. Only 96 compounds, 22 of them above 1,000 Da.",
+  "licence_note": "The structures and measurements come from ChEMBL 36, so the CC BY-SA 3.0 share-alike terms apply.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "full",
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "chembl_dose_response_0",
+      "status": "extracted",
+      "file": "data/chembl_dose_response_0.csv",
+      "n_rows": 96,
+      "n_positives": 33,
+      "label_type": "binarised",
+      "label_rule": "mean MIC, MIC50, MIC90 or activity value of the compound <= 10 uM, with at least one exact or '<' measurement <= 10 uM",
+      "cut_chosen_by": "ersilia",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://eosvc-public.s3.amazonaws.com/chembl-antimicrobial-models/output/07_datasets/campylobacter/DR_catchall.csv",
+      "source_key": "dataset DR_catchall (pathogen campylobacter)",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "confidence": "high",
+      "evidence": "The feature means and standard deviations stored in the shipped RDKit preprocessor (https://github.com/ersilia-os/eos7iak/tree/bef13cc43e6ad15187ce27664d3b3d16daa0b1b3/model/checkpoints/models/chembl_dose_response_0/rdkit/batch_0) equal those of these 96 molecules (187 of 188 features; AvgIpc differs slightly), and all 79 support vectors of the SVC match rows with the same class. reports.csv and metadata.json give 96 compounds and 33 actives. Fit on all rows: https://github.com/ersilia-os/chembl-antimicrobial-models/blob/a8f7280b8296d437b3f019729057602544a030bc/scripts/09_run_models.py. Cut and merging: https://github.com/ersilia-os/chembl-antimicrobial-tasks/blob/87d23e342822dd192f08d5e2d2e149fcfb930cab/scripts/26_lowdata_pools.py, config/category_cutoffs.csv and src/pooling_utils.py in the same commit.",
+      "note": "580 measurements from 43 assay and measure-type datasets (35 ChEMBL 36 assays, 7 papers; mostly C. jejuni, also C. coli) were merged into one row per compound; one dataset, CHEMBL1266698 (14 compounds), holds CLSI resistance breakpoints, not MICs, and is averaged with the rest; the arithmetic mean includes the bound of the 66 '>' values. The merged values in uM are in https://eosvc-public.s3.amazonaws.com/chembl-antimicrobial-tasks/output/stage4/campylobacter/26_pools/DR/DR_catchall.csv.gz. The final model was fitted on all 96 rows, with no held-out test set (5-fold cross-validation was used only to report performance). Single-point data (14 compounds) was not used. The output is a rank of the score against 50,000 reference molecules, not a probability. Descriptors: CheMeleon (eos9o72), CLAMP (eos3l5f) and RDKit descriptors computed from the structure."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
